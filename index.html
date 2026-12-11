@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankit Singh Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Interactive animated portfolio of a WMS project manager: experience, skills, projects, animated warehouse inbound, storage, outbound and reverse flows, go-live phases, an optional shift game and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,7 @@ section,header,footer{padding:clamp(40px,6vw,80px) max(4vw,16px)}
 .sub{color:var(--mute);margin-top:10px;max-width:62ch}
 .prog{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--steel),var(--beam));z-index:20}
 nav{position:sticky;top:8px;z-index:10;padding:0 12px}
-nav div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;background:rgba(26,23,64,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:4px 22px}
+nav div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;background:rgba(26,23,64,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:4px 22px}
 nav b{margin-right:auto;font-size:18px}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover,nav a.on{color:#ff8dbb}
@@ -390,8 +391,10 @@ nav a,nav b{white-space:nowrap;flex:none}
 /* touch screens: a tap must not freeze the animations or leave buttons lifted */
 @media(hover:none){
   .btn:hover,.obj:hover{transform:none}
-  .board .lanes .lane:hover *,.board .lanes .lane:hover *::before,.board .lanes .lane:hover *::after{animation-play-state:running!important}
 }
+/* animations keep playing under the mouse; only the Pause button stops them */
+.board .lanes .lane:hover *,.board .lanes .lane:hover *::before,.board .lanes .lane:hover *::after{animation-play-state:running!important}
+.board.hold .lanes .lane *,.board.hold .lanes .lane *::before,.board.hold .lanes .lane *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -607,7 +610,6 @@ nav a,nav b{white-space:nowrap;flex:none}
   const $ = (id) => document.getElementById(id);
   const all = (q) => [...document.querySelectorAll(q)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mouse = matchMedia('(hover: hover)').matches;
   const seen = new Set();
   const watch = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .15 });
 
@@ -630,10 +632,10 @@ nav a,nav b{white-space:nowrap;flex:none}
   const flows = [['f-in', 18000], ['f-st', 9000], ['f-out', 18000], ['f-rev', 9000]];
   const board = document.querySelector('.board');
   let fi = 0, ft = 0, touring = !still;
-  const setTour = (on) => { touring = on; ft = 0; $('tour').textContent = on ? 'Pause tour' : 'Play tour'; };
+  const setTour = (on, hold) => { touring = on; if (on) ft = 0; board.classList.toggle('hold', !!hold); $('tour').textContent = on ? 'Pause tour' : 'Play tour'; };
   flows.forEach(([id], i) => $(id).addEventListener('change', () => { fi = i; }));
   all('.pickl label').forEach((l) => l.addEventListener('click', () => setTour(false)));
-  $('tour').addEventListener('click', () => setTour(!touring));
+  $('tour').addEventListener('click', () => setTour(!touring, touring));
   setTour(touring);
   watch.observe(board);
 
@@ -743,7 +745,7 @@ nav a,nav b{white-space:nowrap;flex:none}
   const loop = (now) => {
     const dt = Math.min(now - last, 80);
     last = now;
-    if (touring && seen.has(board) && !(mouse && board.matches(':hover'))) {
+    if (touring && seen.has(board)) {
       ft += dt;
       if (ft >= flows[fi][1]) { ft = 0; fi = (fi + 1) % flows.length; $(flows[fi][0]).checked = true; }
     }
