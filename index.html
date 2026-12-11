@@ -340,6 +340,9 @@ summary b{font-family:'Space Grotesk',sans-serif;margin-right:14px}
 summary span{color:var(--mute);font-size:15px}
 
 /* every screen: phone, tablet, laptop, desktop */
+/* no side scroll bar; the page still scrolls and the top line shows progress */
+html{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 section,header,footer{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 footer{padding-bottom:calc(clamp(40px,6vw,80px) + env(safe-area-inset-bottom))}
