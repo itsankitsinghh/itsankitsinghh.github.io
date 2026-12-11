@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Singh Portfolio</title>
+<meta name="claude:search" content="Interactive animated portfolio of a WMS project manager: experience, skills, projects, animated warehouse inbound, storage, outbound and reverse flows, go-live phases, an optional shift game and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a1f;--ink:#f3f1ff;--mute:#aaa6cf;--line:#2c2957;--panel:#110f2b;--zone:#1a1740;--beam:#ec2f7b;--steel:#7c5cff;--ok:#2fd3a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:radial-gradient(900px 520px at 12% -5%,rgba(124,92,255,.28),transparent 70%),radial-gradient(800px 480px at 95% 4%,rgba(236,47,123,.2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,svg text,.brand,.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em;line-height:1.1}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);text-wrap:balance}
+h3{font-size:20px}
+a{color:#b3a1ff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--beam);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+section,header,footer{padding:clamp(40px,6vw,80px) max(4vw,16px)}
+.sub{color:var(--mute);margin-top:10px;max-width:62ch}
+.prog{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--steel),var(--beam));z-index:20}
+nav{position:sticky;top:8px;z-index:10;padding:0 12px}
+nav div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;background:rgba(26,23,64,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:4px 22px}
+nav b{margin-right:auto;font-size:18px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{color:#ff8dbb}
+header{text-align:center}
+.hi{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-size:14px;color:var(--mute)}
+.hi i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1{font-size:clamp(46px,9vw,104px);background:linear-gradient(90deg,#fff 10%,#a48cff 55%,#ff6aa6);-webkit-background-clip:text;background-clip:text;color:transparent;padding:10px 0}
+.role{font-size:clamp(18px,2.4vw,26px);font-weight:600}
+.role span{color:#ff8dbb;border-right:2px solid #ff8dbb;padding-right:3px;white-space:nowrap}
+.lead{color:var(--mute);max-width:70ch;margin:14px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-weight:600;text-decoration:none}
+.btn.main{border:0;background:linear-gradient(90deg,#7c5cff,#ec2f7b);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.card{background:linear-gradient(160deg,#1d1a48,#110f2b);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.num{display:block;width:fit-content;font-weight:700;font-size:clamp(30px,3.6vw,46px);color:transparent;background:linear-gradient(90deg,#a48cff,#ff6aa6);-webkit-background-clip:text;background-clip:text}
+.figs small{color:var(--mute);font-size:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;background:var(--zone)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.alt{background:rgba(124,92,255,.06);border-block:1px solid var(--line)}
+@keyframes blink{50%{opacity:.25}}
+/* go-live stepper */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+.steps button{position:relative;overflow:hidden;min-height:76px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-weight:600;font-size:14px;padding:8px}
+.steps button b{display:block;font:700 22px 'Space Grotesk',sans-serif}
+.steps button[aria-selected=true]{color:#fff;border-color:var(--steel);background:var(--zone)}
+.steps button i{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--steel),var(--beam))}
+.stepbody{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;min-height:150px}
+.stepbody ul{margin:0;padding-left:20px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.skills .card:first-child{grid-column:1/-1;border-color:var(--steel)}
+.skills .card:first-child .tag{font-size:16px;padding:6px 16px}
+.skills .card{transition:border-color .4s,box-shadow .4s}
+.skills .card.on{border-color:var(--steel);box-shadow:0 0 0 1px var(--steel),0 16px 40px rgba(124,92,255,.35)}
+.skills .tag{font-size:13px;padding:2px 10px}
+/* experience */
+.time{margin-top:28px;display:grid;gap:18px;border-left:3px solid var(--line);padding-left:24px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-33px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--beam)}
+.job .when{color:var(--mute);font-size:14px;display:block}
+.job h3{font-size:22px}
+.job ul{margin:12px 0 0;padding-left:20px}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.proj ul{margin:12px 0 0;padding-left:20px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+footer{background:linear-gradient(120deg,#35239a,#9c1c60);text-align:center}
+.contact{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+footer .btn{border-color:rgba(255,255,255,.45)}
+.auto{min-height:44px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.figs,.plat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.stepbody,.pick,.proj,.edu{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav{position:static}nav div{border-radius:20px;padding:4px 14px}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:no-preference){.hi i{animation:blink 1.4s infinite}}
+/* process board: four lanes */
+.flows,.floor,#chain{display:none!important}
+.board{margin-top:40px;position:relative}
+.board>input{position:absolute;opacity:0;pointer-events:none}
+.pickl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.pickl label{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:700;cursor:pointer}
+.lanes{background:#fff;color:#15181c;border-radius:16px;padding:14px;display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}
+.lane>b{display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--c);color:#fff;font:700 15px 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.lane ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.lane li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:94px;padding:10px 4px;text-align:center;border:2px solid var(--c);border-top-width:6px;border-radius:8px;font-size:12.5px;font-weight:700;line-height:1.25}
+.lane li svg{width:34px;height:34px;fill:none;stroke:#b7790f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lane li+li::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:6px solid var(--c);border-right:0}
+.l-in{--c:#58799a}.l-st{--c:#bf7f0e}.l-out{--c:#55956b}.l-rev{--c:#d2603f}
+#f-all:checked~.pickl label[for=f-all]{background:#fff;color:#15181c;border-color:#fff}
+#f-in:checked~.pickl label[for=f-in]{background:#58799a;color:#fff;border-color:#58799a}
+#f-st:checked~.pickl label[for=f-st]{background:#a96f08;color:#fff;border-color:#a96f08}
+#f-out:checked~.pickl label[for=f-out]{background:#45805a;color:#fff;border-color:#45805a}
+#f-rev:checked~.pickl label[for=f-rev]{background:#b94e30;color:#fff;border-color:#b94e30}
+#f-all:focus-visible~.pickl label[for=f-all],#f-in:focus-visible~.pickl label[for=f-in],#f-st:focus-visible~.pickl label[for=f-st],#f-out:focus-visible~.pickl label[for=f-out],#f-rev:focus-visible~.pickl label[for=f-rev]{outline:3px solid var(--beam);outline-offset:2px}
+#f-in:checked~.lanes .lane:not(.l-in),#f-st:checked~.lanes .lane:not(.l-st),#f-out:checked~.lanes .lane:not(.l-out),#f-rev:checked~.lanes .lane:not(.l-rev){display:none}
+@media(max-width:900px){.lane{grid-template-columns:minmax(0,1fr);gap:8px}.lane>b{min-height:36px}.lane ol{grid-template-columns:repeat(3,minmax(0,1fr))}.lane li+li::before{display:none}}
+
+.lane>b{display:none}
+.lane{grid-template-columns:minmax(0,1fr)}
+/* camera, glow and HUD */
+.scene{border:1px solid #4b3fa0;border-radius:20px;box-shadow:0 18px 50px rgba(124,92,255,.45)}
+.scene .hud text{opacity:0;font-family:'Space Grotesk',sans-serif}
+.scene .hud text:first-child{opacity:1}
+.scene .truck{filter:drop-shadow(0 0 10px #7c5cff)}
+.scene .pal{filter:drop-shadow(0 0 9px #ffb454)}
+.scene .fork,.scene .laser,.scene .bar2,.scene .arrows{filter:drop-shadow(0 0 9px #ec2f7b)}
+.scene .lens,.scene .tick,.scene .stored{filter:drop-shadow(0 0 8px #2fd3a0)}
+#f-in:checked~.lanes{background:transparent;padding:0}
+#f-in:checked~.lanes .cap{color:var(--ink)}
+#f-in:checked~.lanes .cap u{color:#a48cff}
+@media(prefers-reduced-motion:no-preference){
+.scene .hud text,.scene .hud text:first-child{opacity:0;animation:inCap 18s infinite}
+.scene .hud text:nth-child(2){animation-delay:2s}.scene .hud text:nth-child(3){animation-delay:4s}.scene .hud text:nth-child(4){animation-delay:6s}.scene .hud text:nth-child(5){animation-delay:8s}.scene .hud text:nth-child(6){animation-delay:10s}.scene .hud text:nth-child(7){animation-delay:12s}.scene .hud text:nth-child(8){animation-delay:14s}.scene .hud text:nth-child(9){animation-delay:16s}
+.scene .cam{animation:scCam 18s cubic-bezier(.65,0,.35,1) infinite}
+.scene .run{transform-origin:40px 278px;animation:scRun 18s linear infinite}
+.scene .rec{animation:blink 1.2s infinite}
+.scene .stars{animation:blink 2.4s infinite}
+.scene .lamp{animation:scLamp 4s ease-in-out infinite}
+.scene .l2{animation-delay:1.3s}.scene .l3{animation-delay:2.6s}
+.scene .hgrid{animation:scGrid 1.4s ease-in-out infinite alternate}
+}
+@keyframes scCam{0%{transform:none}5%,31%{transform:translate(1px,-90px) scale(1.7)}37%,43%{transform:translate(-178px,-90px) scale(1.7)}48%,54%{transform:translate(-385px,-90px) scale(1.7)}59%,65%{transform:translate(-592px,-90px) scale(1.7)}70%,87%{transform:translate(-771px,-90px) scale(1.7)}93%,100%{transform:none}}
+@keyframes scRun{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes scLamp{50%{opacity:.35}}
+@keyframes scGrid{to{transform:translateY(5px)}}
+
+/* inbound dock scene */
+.scene{display:block;width:100%;height:auto}
+.scene .spot{opacity:.05}
+.scene .truck{transform:translate(306px,0)}
+.scene .pal{transform:translate(550px,0)}
+.scene .fork{transform:translate(960px,0)}
+.l-in ol::before,.l-in ol::after{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+.scene .spot{animation:scSpot 18s infinite}
+.scene .s2{animation-delay:2s}.scene .s3{animation-delay:4s}.scene .s4{animation-delay:6s}.scene .s5{animation-delay:8s}.scene .s6{animation-delay:10s}.scene .s7{animation-delay:12s}.scene .s8{animation-delay:14s}.scene .s9{animation-delay:16s}
+.scene .truck{animation:scTruck 18s ease-in-out infinite}
+.scene .pal{animation:scPal 18s ease-in-out infinite}
+.scene .fork{animation:scFork 18s ease-in-out infinite}
+.scene .asn{animation:scAsn 18s infinite}
+.scene .bar2{transform-origin:219px 126px;animation:scGate 18s infinite}
+.scene .shut{transform-origin:307px 74px;animation:scShut 18s infinite}
+.scene .laser{animation:scLaser 18s infinite}
+.scene .lens{animation:scLens 18s ease-in-out infinite}
+.scene .tick{animation:scTick 18s infinite}
+.scene .tag{animation:scTag 18s infinite}
+.scene .print{animation:scPrint 18s infinite}
+.scene .arrows{animation:scArrows 18s infinite}
+.scene .stored{animation:scStored 18s infinite}
+.scene .belt{animation:scBelt 1s linear infinite}
+.l-in li:not(.cap)::after{content:"";position:absolute;left:8px;bottom:6px;height:4px;width:0;border-radius:2px;background:#fff;animation:inBar 18s linear infinite}
+.l-in li:nth-child(2)::after{animation-delay:2s}.l-in li:nth-child(3)::after{animation-delay:4s}.l-in li:nth-child(4)::after{animation-delay:6s}.l-in li:nth-child(5)::after{animation-delay:8s}.l-in li:nth-child(6)::after{animation-delay:10s}.l-in li:nth-child(7)::after{animation-delay:12s}.l-in li:nth-child(8)::after{animation-delay:14s}.l-in li:nth-child(9)::after{animation-delay:16s}
+.l-in:hover .scene *,.l-in:hover li::after{animation-play-state:paused!important}
+.l-in ol{padding-bottom:0}
+}
+@keyframes scSpot{0%,10.5%{opacity:.3}11.2%,100%{opacity:.05}}
+@keyframes scTruck{0%{transform:translate(-90px,0)}9%,20%{transform:translate(120px,0)}28%,44%{transform:translate(306px,0)}56%,100%{transform:translate(-90px,0)}}
+@keyframes scPal{0%,32%{transform:translate(306px,0);opacity:0}34%{transform:translate(306px,0);opacity:1}39%,44%{transform:translate(428px,0)}50%,55%{transform:translate(550px,0)}61%,66%{transform:translate(672px,0)}72%,77%{transform:translate(794px,0)}83%,88%{transform:translate(917px,0)}95%{transform:translate(1010px,0);opacity:1}98%,100%{transform:translate(1010px,0);opacity:0}}
+@keyframes scFork{0%,85%{transform:translate(960px,0)}88%{transform:translate(940px,0)}95%{transform:translate(1033px,0)}100%{transform:translate(960px,0)}}
+@keyframes scAsn{0%{transform:translateY(-30px);opacity:0}4%,11%{transform:none;opacity:1}14%,100%{transform:none;opacity:.45}}
+@keyframes scGate{0%,13%{transform:rotate(0)}17%,26%{transform:rotate(80deg)}30%,100%{transform:rotate(0)}}
+@keyframes scShut{0%,26%{transform:scaleY(1)}32%,46%{transform:scaleY(.08)}52%,100%{transform:scaleY(1)}}
+@keyframes scLaser{0%,44%{opacity:0}46%,50%,54%{opacity:.7}48%,52%{opacity:.15}56%,100%{opacity:0}}
+@keyframes scLens{0%,55%{transform:none}58%{transform:translate(-16px,10px)}62%{transform:translate(16px,18px)}66%,100%{transform:none}}
+@keyframes scTick{0%,62%{opacity:0}63%,77%{opacity:1}80%,100%{opacity:0}}
+@keyframes scTag{0%,71%{opacity:0}73%,100%{opacity:1}}
+@keyframes scPrint{0%,66%{transform:translateY(-26px);opacity:0}70%{transform:none;opacity:1}74%,100%{transform:translateY(48px);opacity:0}}
+@keyframes scArrows{0%,77%{opacity:.3}79%,83%,87%{opacity:1}81%,85%{opacity:.3}89%,100%{opacity:.3}}
+@keyframes scStored{0%,94%{opacity:0}96%,100%{opacity:1}}
+@keyframes scBelt{to{stroke-dashoffset:-18}}
+@keyframes inBar{0%{width:0}10.5%{width:calc(100% - 16px)}11.2%,100%{width:0}}
+@media(max-width:700px){.scene{display:none}}
+
+/* inbound plays by itself, 2s a step */
+.l-in li.cap{display:none}
+@media(prefers-reduced-motion:no-preference){
+.l-in ol{position:relative;padding:10px 0 64px}
+.l-in li:not(.cap){min-height:128px;justify-content:center;background:#fff;animation:inOn 18s infinite}
+.l-in li:not(.cap) svg{width:40px;height:40px;animation:inIcon 18s infinite}
+.l-in li:nth-child(2),.l-in li:nth-child(2) svg,.l-in li.cap span:nth-child(2){animation-delay:2s}
+.l-in li:nth-child(3),.l-in li:nth-child(3) svg,.l-in li.cap span:nth-child(3){animation-delay:4s}
+.l-in li:nth-child(4),.l-in li:nth-child(4) svg,.l-in li.cap span:nth-child(4){animation-delay:6s}
+.l-in li:nth-child(5),.l-in li:nth-child(5) svg,.l-in li.cap span:nth-child(5){animation-delay:8s}
+.l-in li:nth-child(6),.l-in li:nth-child(6) svg,.l-in li.cap span:nth-child(6){animation-delay:10s}
+.l-in li:nth-child(7),.l-in li:nth-child(7) svg,.l-in li.cap span:nth-child(7){animation-delay:12s}
+.l-in li:nth-child(8),.l-in li:nth-child(8) svg,.l-in li.cap span:nth-child(8){animation-delay:14s}
+.l-in li:nth-child(9),.l-in li:nth-child(9) svg,.l-in li.cap span:nth-child(9){animation-delay:16s}
+.l-in li.cap{display:grid;grid-column:1/-1;min-height:0;border:0;padding:6px 0 0;font-size:17px}
+.l-in li.cap::before{display:none}
+.l-in li.cap span{grid-area:1/1;opacity:0;animation:inCap 18s infinite}
+.l-in li.cap u{display:block;text-decoration:none;font-size:13px;color:#58799a;text-transform:uppercase;letter-spacing:.08em}
+.l-in ol::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#58799a 0 18px,transparent 18px 30px);animation:inRoad 1s linear infinite}
+.l-in ol::after{content:"";position:absolute;bottom:16px;left:5%;width:68px;height:40px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 40'%3E%3Crect x='2' y='4' width='40' height='26' rx='3' fill='%2358799a'/%3E%3Crect x='10' y='10' width='10' height='10' fill='%23d9b48a'/%3E%3Crect x='23' y='10' width='10' height='10' fill='%23d9b48a'/%3E%3Cpath d='M44 12h12l9 10v8H44z' fill='%2315181c'/%3E%3Ccircle cx='14' cy='32' r='6' fill='%2315181c' stroke='white' stroke-width='2'/%3E%3Ccircle cx='54' cy='32' r='6' fill='%2315181c' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;animation:inTruck 18s ease-in-out infinite}
+.l-in:hover li,.l-in:hover li svg,.l-in:hover li.cap span,.l-in:hover ol::before,.l-in:hover ol::after{animation-play-state:paused}
+}
+@keyframes inOn{0%,10.5%{background:#58799a;color:#fff;transform:translateY(-10px);box-shadow:0 14px 26px rgba(88,121,154,.45)}11.2%,100%{background:#fff;color:#15181c;transform:none;box-shadow:none}}
+@keyframes inIcon{0%{stroke:#fff;transform:scale(.7)}4%{stroke:#fff;transform:scale(1.3) rotate(-8deg)}7%,10.5%{stroke:#fff;transform:scale(1.15)}11.2%,100%{stroke:#b7790f;transform:none}}
+@keyframes inCap{0%,10.5%{opacity:1}11.2%,100%{opacity:0}}
+@keyframes inRoad{to{background-position:30px 0}}
+@keyframes inTruck{0%,8%{left:5%}11%,19%{left:16%}22%,30%{left:27%}33%,41%{left:39%}44%,52%{left:50%}55%,63%{left:61%}66%,74%{left:73%}77%,85%{left:84%}88%,97%{left:95%}100%{left:5%}}
+@media(max-width:900px){.l-in ol{padding-bottom:0}.l-in ol::before,.l-in ol::after{display:none}}
+
+/* storage, outbound and reverse play like inbound, 3s a step */
+.lanes{background:transparent;padding:0}
+.lane li:not(.cap){background:#fff;color:#15181c}
+.l-st ol,.l-rev ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.l-out ol{grid-template-columns:repeat(6,minmax(0,1fr))}
+:is(.l-st,.l-out,.l-rev) li.cap{display:none}
+.l-st .scene{border-color:#a96f08;box-shadow:0 18px 50px rgba(240,163,10,.35)}
+.l-out .scene{border-color:#45805a;box-shadow:0 18px 50px rgba(47,211,160,.35)}
+.l-rev .scene{border-color:#b94e30;box-shadow:0 18px 50px rgba(255,122,82,.35)}
+.scene .o-box{transform:translate(458px,0)}
+.scene .r-box{transform:translate(550px,0)}
+.scene .r-truck{transform:translate(180px,0)}
+@media(prefers-reduced-motion:no-preference){
+:is(.l-st,.l-out,.l-rev) ol{padding:10px 0 0}
+:is(.l-st,.l-out,.l-rev) li:not(.cap){min-height:128px;justify-content:center;animation:on3 9s infinite}
+:is(.l-st,.l-rev) li:not(.cap) svg{width:40px;height:40px;animation:icon3 9s infinite}
+:is(.l-st,.l-rev) li:not(.cap)::after,.l-out li:not(.cap)::after{content:"";position:absolute;left:8px;bottom:6px;height:4px;width:0;border-radius:2px;background:#fff;animation:bar3 9s linear infinite}
+.l-out li:not(.cap){animation:on6 18s infinite}
+.l-out li:not(.cap) svg{width:40px;height:40px;animation:icon6 18s infinite}
+.l-out li:not(.cap)::after{animation:bar6 18s linear infinite}
+:is(.l-st,.l-out,.l-rev) li.cap{display:grid;grid-column:1/-1;min-height:0;border:0;padding:6px 0 0;font-size:17px;color:var(--ink)}
+:is(.l-st,.l-out,.l-rev) li.cap::before{display:none}
+:is(.l-st,.l-out,.l-rev) li.cap span{grid-area:1/1;opacity:0;animation:cap3 9s infinite}
+.l-out li.cap span{animation:cap6 18s infinite}
+:is(.l-st,.l-out,.l-rev) li.cap u{display:block;text-decoration:none;font-size:13px;color:#aaa6cf;text-transform:uppercase;letter-spacing:.08em}
+:is(.l-st,.l-rev) .scene .spot{animation:spot3 9s infinite}
+.l-out .scene .spot{animation:spot6 18s infinite}
+:is(.l-st,.l-rev) .scene .hud text{opacity:0;animation:cap3 9s infinite}
+.l-out .scene .hud text{opacity:0;animation:cap6 18s infinite}
+:is(.l-st,.l-rev) .scene .run{animation:scRun 9s linear infinite}
+:is(.l-st,.l-out,.l-rev) li:nth-child(2),:is(.l-st,.l-out,.l-rev) li:nth-child(2) svg,:is(.l-st,.l-out,.l-rev) li:nth-child(2)::after,:is(.l-st,.l-out,.l-rev) li.cap span:nth-child(2),:is(.l-st,.l-out,.l-rev) .scene .hud text:nth-child(2),:is(.l-st,.l-out,.l-rev) .scene .s2{animation-delay:3s}
+:is(.l-st,.l-out,.l-rev) li:nth-child(3),:is(.l-st,.l-out,.l-rev) li:nth-child(3) svg,:is(.l-st,.l-out,.l-rev) li:nth-child(3)::after,:is(.l-st,.l-out,.l-rev) li.cap span:nth-child(3),:is(.l-st,.l-out,.l-rev) .scene .hud text:nth-child(3),:is(.l-st,.l-out,.l-rev) .scene .s3{animation-delay:6s}
+.l-out li:nth-child(4),.l-out li:nth-child(4) svg,.l-out li:nth-child(4)::after,.l-out li.cap span:nth-child(4),.l-out .scene .hud text:nth-child(4),.l-out .scene .s4{animation-delay:9s}
+.l-out li:nth-child(5),.l-out li:nth-child(5) svg,.l-out li:nth-child(5)::after,.l-out li.cap span:nth-child(5),.l-out .scene .hud text:nth-child(5),.l-out .scene .s5{animation-delay:12s}
+.l-out li:nth-child(6),.l-out li:nth-child(6) svg,.l-out li:nth-child(6)::after,.l-out li.cap span:nth-child(6),.l-out .scene .hud text:nth-child(6),.l-out .scene .s6{animation-delay:15s}
+.l-st .scene .cam{animation:cam3 9s cubic-bezier(.65,0,.35,1) infinite}
+.l-rev .scene .cam{animation:cam3 9s cubic-bezier(.65,0,.35,1) infinite}
+.l-out .scene .cam{animation:camOut 18s cubic-bezier(.65,0,.35,1) infinite}
+.scene .t-in{animation:tIn 9s infinite}.scene .t-in.b{animation-delay:.5s}.scene .t-in.c{animation-delay:1s}.scene .t-in.d{animation-delay:1.5s}
+.scene .t-scan{animation:tScan 9s linear infinite}
+.scene .t-count{animation:tCount 9s infinite}
+.scene .t-move{animation:tMove 9s ease-in-out infinite}
+.scene .t-arrow{animation:tArrow 9s infinite}
+.scene .o-orders{animation:oOrders 18s infinite}
+.scene .o-box{animation:oBox 18s ease-in-out infinite}
+.scene .o-tape{animation:oTape 18s infinite}
+.scene .o-stack{animation:oStack 18s infinite}
+.scene .o-truck{animation:oTruck 18s ease-in infinite}
+.scene .r-truck{animation:rTruck 9s ease-in-out infinite}
+.scene .r-box{animation:rBox 9s ease-in-out infinite}
+.scene .r-lens{animation:rLens 9s ease-in-out infinite}
+.scene .r-grade{animation:rGrade 9s infinite}
+.scene .r-up{animation:rUp 9s infinite}
+:is(.l-st,.l-out,.l-rev):hover li,:is(.l-st,.l-out,.l-rev):hover li svg,:is(.l-st,.l-out,.l-rev):hover li::after,:is(.l-st,.l-out,.l-rev):hover li span,:is(.l-st,.l-out,.l-rev):hover .scene *{animation-play-state:paused!important}
+}
+.scene .t-scan,.scene .t-count,.scene .t-move,.scene .t-arrow{filter:drop-shadow(0 0 7px #f0a30a)}
+.scene .o-box,.scene .o-truck,.scene .r-box,.scene .r-truck{filter:drop-shadow(0 0 9px rgba(255,255,255,.5))}
+@keyframes on3{0%,32%{background:var(--c);color:#fff;transform:translateY(-10px);box-shadow:0 14px 26px rgba(0,0,0,.4)}33.4%,100%{background:#fff;color:#15181c;transform:none;box-shadow:none}}
+@keyframes on6{0%,15.8%{background:var(--c);color:#fff;transform:translateY(-10px);box-shadow:0 14px 26px rgba(0,0,0,.4)}16.8%,100%{background:#fff;color:#15181c;transform:none;box-shadow:none}}
+@keyframes icon3{0%{stroke:#fff;transform:scale(.7)}8%{stroke:#fff;transform:scale(1.3) rotate(-8deg)}14%,32%{stroke:#fff;transform:scale(1.15)}33.4%,100%{stroke:#b7790f;transform:none}}
+@keyframes icon6{0%{stroke:#fff;transform:scale(.7)}4%{stroke:#fff;transform:scale(1.3) rotate(-8deg)}7%,15.8%{stroke:#fff;transform:scale(1.15)}16.8%,100%{stroke:#b7790f;transform:none}}
+@keyframes bar3{0%{width:0}32%{width:calc(100% - 16px)}33.4%,100%{width:0}}
+@keyframes bar6{0%{width:0}15.8%{width:calc(100% - 16px)}16.8%,100%{width:0}}
+@keyframes cap3{0%,32%{opacity:1}33.4%,100%{opacity:0}}
+@keyframes cap6{0%,15.8%{opacity:1}16.8%,100%{opacity:0}}
+@keyframes spot3{0%,32%{opacity:.22}33.4%,100%{opacity:.05}}
+@keyframes spot6{0%,15.8%{opacity:.22}16.8%,100%{opacity:.05}}
+@keyframes cam3{0%,29%{transform:translate(1px,-90px) scale(1.7)}37%,62%{transform:translate(-385px,-90px) scale(1.7)}70%,92%{transform:translate(-771px,-90px) scale(1.7)}100%{transform:translate(1px,-90px) scale(1.7)}}
+@keyframes camOut{0%,29%{transform:translate(1px,-90px) scale(1.7)}35%,46%{transform:translate(-229px,-90px) scale(1.7)}52%,63%{transform:translate(-541px,-90px) scale(1.7)}69%,80%{transform:translate(-771px,-90px) scale(1.7)}85%,97%{transform:none}100%{transform:translate(1px,-90px) scale(1.7)}}
+@keyframes tIn{0%{transform:translateY(-60px);opacity:0}8%,100%{transform:none;opacity:1}}
+@keyframes tScan{0%,33%{transform:none;opacity:0}36%{opacity:1}48%{transform:translateY(150px)}62%{transform:none;opacity:1}66%,100%{opacity:0}}
+@keyframes tCount{0%,45%{opacity:0}50%,100%{opacity:1}}
+@keyframes tMove{0%,70%{transform:none}90%,98%{transform:translateY(111px)}100%{transform:none}}
+@keyframes tArrow{0%,66%{opacity:0}70%,78%,86%,94%{opacity:1}74%,82%,90%{opacity:.3}100%{opacity:0}}
+@keyframes oOrders{0%{transform:translateX(-50px);opacity:0}5%,13%{transform:none;opacity:1}18%,100%{transform:translateX(50px);opacity:0}}
+@keyframes oBox{0%,16%{transform:translate(275px,-90px);opacity:0}20%{transform:translate(275px,-90px);opacity:1}26%,32%{transform:translate(275px,0)}38%,48%{transform:translate(458px,0)}55%,65%{transform:translate(642px,0)}72%{transform:translate(825px,0)}80%{transform:translate(960px,-14px);opacity:1}83%,100%{transform:translate(990px,-14px);opacity:0}}
+@keyframes oTape{0%,40%{opacity:0}44%,100%{opacity:1}}
+@keyframes oStack{0%,50%{transform:translateY(-70px);opacity:0}57%,100%{transform:none;opacity:1}}
+@keyframes oTruck{0%,85%{transform:none;opacity:1}97%{transform:translateX(260px);opacity:1}98%{transform:translateX(260px);opacity:0}100%{transform:none;opacity:0}}
+@keyframes rTruck{0%{transform:translate(-90px,0)}20%,60%{transform:translate(180px,0)}85%,100%{transform:translate(-90px,0)}}
+@keyframes rBox{0%,18%{transform:translate(180px,0);opacity:0}22%{transform:translate(250px,0);opacity:1}38%,62%{transform:translate(550px,0)}74%,80%{transform:translate(900px,0)}92%,98%{transform:translate(1008px,-90px);opacity:1}100%{transform:translate(1008px,-90px);opacity:0}}
+@keyframes rLens{0%,38%{transform:none}44%{transform:translate(-26px,36px)}52%{transform:translate(26px,48px)}62%,100%{transform:none}}
+@keyframes rGrade{0%,50%{opacity:0}55%,66%{opacity:1}70%,100%{opacity:0}}
+@keyframes rUp{0%,72%{opacity:0}76%,84%,92%{opacity:1}80%,88%{opacity:.3}100%{opacity:0}}
+
+
+
+/* shift game */
+.game{margin-top:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#1d1a48,#0e0c26);overflow:hidden;box-shadow:0 30px 80px rgba(124,92,255,.28)}
+.gbar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:600}
+.gtrack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:14px 22px 0}
+.gtrack i{height:8px;border-radius:4px;background:var(--line);transition:background .4s}
+.gtrack i.now{background:var(--steel)}
+.gtrack i.done{background:var(--ok)}
+.gbody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;padding:22px;min-height:360px}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center;background:rgba(0,0,0,.22);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.obj{min-width:112px;min-height:104px;border-radius:16px;border:2px solid var(--line);background:var(--zone);color:var(--ink);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 14px;transition:transform .2s,border-color .2s,background .2s}
+.obj:hover{transform:translateY(-6px);border-color:var(--beam)}
+.obj span{font-size:36px;line-height:1.1}
+.obj small{color:var(--mute);font-weight:500}
+.obj.ok{border-color:var(--ok);background:rgba(47,211,160,.18)}
+.obj.no{border-color:#ff5a6e;animation:shake .4s}
+.msg{min-height:26px;font-weight:600;color:#ff8dbb}
+.loot{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.loot li{border:1px dashed var(--line);border-radius:14px;padding:9px 14px;color:var(--mute);font-size:14px}
+.loot li.got{border:1px solid var(--ok);color:var(--ink);background:rgba(47,211,160,.1);animation:pop .5s}
+.ship{background:#fff;color:#15181c;border-radius:12px;width:min(460px,100%);text-align:left;animation:pop .6s}
+.ship div{padding:10px 16px;border-bottom:2px solid #15181c}
+.ship small{display:block;font-size:12px;font-weight:700;color:#555c66;text-transform:uppercase}
+.ship b{font-size:19px;font-family:'Space Grotesk',sans-serif}
+.ship .bars{height:52px;border:0;margin:12px 16px;padding:0;background:repeating-linear-gradient(90deg,#15181c 0 3px,transparent 3px 5px,#15181c 5px 6px,transparent 6px 10px,#15181c 10px 14px,transparent 14px 16px)}
+.drive{font-size:62px;line-height:1;animation:drive 1.5s ease-in forwards}
+.bit{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:none}}
+@keyframes drive{from{transform:translateX(-220px) scaleX(-1)}to{transform:translateX(420px) scaleX(-1)}}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg)}}
+@media(max-width:900px){.gbody{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ship,.loot li.got,.obj.no,.drive,.bit{animation:none}}
+/* clarity: the whole dock stays in view, the highlight shows the current step */
+.scene .cam{animation:none!important}
+summary{cursor:pointer;min-height:44px;font-size:20px}
+summary b{font-family:'Space Grotesk',sans-serif;margin-right:14px}
+summary span{color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav><div><b class="brand">Ankit Singh</b><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#floor">Warehouse</a><a href="#golive">Go-live</a><a href="#contact">Contact</a></div></nav>
+
+<header><div class="wrap">
+  <span class="hi"><i></i>WMS Project Manager · India</span>
+  <h1>Ankit Singh</h1>
+  <p class="role">I take warehouses live, from requirements to go-live</p>
+  <p class="lead">5+ years of experience and 180+ WMS projects led for 3PL, 4PL and multi-client warehouses across India in FMCG, pharma, cold storage, auto parts and retail. End to end, from requirement gathering and solution design through UAT, go-live and stabilization.</p>
+  <div class="cta"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#work">View experience</a><a class="btn" href="https://www.linkedin.com/in/wmsimplementation-ankitsingh/">LinkedIn</a></div>
+  <div class="figs">
+    <div class="card"><span class="num">180+</span><small>WMS projects led</small></div>
+    <div class="card"><span class="num">5+</span><small>years of experience</small></div>
+    <div class="card"><span class="num">3PL · 4PL</span><small>and multi-client warehouses</small></div>
+    <div class="card"><span class="num">2026</span><small>Excellence in WMS Project Delivery Award</small></div>
+  </div>
+</div></header>
+
+<section class="rv" id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="time">
+    <article class="job card">
+      <span class="when">Oct 2024 – Present · Mumbai, India</span><h3>Project Manager – WMS · Inciflo</h3>
+      <ul><li>Lead end-to-end WMS implementations for enterprise, 3PL and 4PL clients, including JCB, Parle, Taali Foods and Dhampur Bio Organics.</li><li>Own requirements, solution design, configuration, UAT, go-live and post go-live stabilization.</li><li>Serve as functional QA owner, approving deployments only after UAT and regression testing pass.</li><li>Build reports and dashboards for inventory visibility, expiry tracking and SLA monitoring.</li><li>Coordinate IT, operations, vendors and client leadership; mentor junior team members and write SOPs.</li></ul>
+    </article>
+    <article class="job card">
+      <span class="when">Aug 2021 – Oct 2024 · Chennai, India</span><h3>WMS Project Lead · Xpressbees (BusyBees Logistics Solutions)</h3>
+      <ul><li>Managed the full WMS lifecycle across logistics hubs, including configuration, access control and process setup.</li><li>Led on-site UAT sign-off, issue resolution and operator training with clients.</li><li>Raised change requests from real warehouse scenarios and tested new features before production release.</li><li>Wrote SOPs and documentation for process rollout and operational handover.</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="alt rv" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="alt rv" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="proj">
+    <article class="card"><h3>Inciflo WMS: product logic and functional design</h3><ul><li>Defined business logic, workflows and the feature list of the WMS for the product team.</li><li>Specified validation rules and usability features to reduce floor-user errors and speed up work.</li><li>Translated real warehouse scenarios into clear functional requirements for developers.</li></ul></article>
+    <article class="card"><h3>Event and warehouse inventory app: solo project</h3><ul><li>Designed the architecture and logic and built the app using AI-assisted development.</li><li>Delivered inbound, outbound, reverse logistics, barcode scanning, serial tracking, user roles and offline-first sync.</li></ul></article>
+  </div>
+</div></section>
+
+<section class="rv" id="floor"><div class="wrap">
+  <div class="head"><div><h2>How a warehouse runs</h2><p class="sub">The flows I implement: inbound, storage, outbound and returns. Pick one, or let it play.</p></div><button class="btn auto" id="tour" type="button">Pause tour</button></div>
+<div class="board">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-asn" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
+    <symbol id="i-grn" viewBox="0 0 24 24"><path d="M6 5h12v16H6zM9 3h6v4H9zM9 14l2 2 4-4"/></symbol>
+    <symbol id="i-qc" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-label" viewBox="0 0 24 24"><path d="M3 7V4h4M17 4h4v3M21 17v3h-4M7 20H3v-3M8 8v8M12 8v8M16 8v8"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 21v-8L5 6M12 13l7-7M5 11V6h5M14 6h5v5"/></symbol>
+    <symbol id="i-put" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12M7 21v-9h10v9M7 15h10M7 18h10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M6 5h12v16H6zM9 3h6v4H9zM9 11h6M9 14h6M9 17h4"/></symbol>
+    <symbol id="i-refill" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 11h6M9 14h6M9 17h4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 7-6 7-3 0-4-2-7-7 0-2 2-2 4 1"/></symbol>
+    <symbol id="i-stage" viewBox="0 0 24 24"><path d="M8 4h8v7H8zM3 13h8v7H3zM13 13h8v7h-8z"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l-5 5 5 5M4 10h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-grade" viewBox="0 0 24 24"><path d="M3 6l2 2 3-4M3 13l2 2 3-4M3 20l2 2 3-4M12 6h9M12 13h9M12 20h9"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 9v6a3 3 0 0 0 6 0V9a3 3 0 0 1 6 0v6"/></symbol>
+  </svg>
+  <input type="radio" name="lane" id="f-in" checked><input type="radio" name="lane" id="f-st"><input type="radio" name="lane" id="f-out"><input type="radio" name="lane" id="f-rev">
+  <div class="pickl"><label for="f-in">Inbound</label><label for="f-st">Storage</label><label for="f-out">Outbound</label><label for="f-rev">Reverse</label></div>
+  <div class="lanes">
+    <div class="lane l-in"><b>Inbound</b>
+    <svg class="scene" viewBox="0 -60 1100 360" role="img" aria-label="Animation of inbound: truck arrives, pallet is unloaded, received, checked, labelled, sorted and put away">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070619"/><stop offset=".72" stop-color="#1d1650"/><stop offset=".73" stop-color="#2a0f45"/><stop offset="1" stop-color="#0b0a1f"/></linearGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a48cff" stop-opacity=".4"/><stop offset="1" stop-color="#a48cff" stop-opacity="0"/></linearGradient></defs><rect y="-60" width="1100" height="360" rx="20" fill="url(#sky)"/>
+      <g class="cam">
+      <g stroke="#ec2f7b" stroke-width="1.5" opacity=".45" fill="none"><path class="hgrid" d="M-300 218H1400M-300 232H1400M-300 252H1400M-300 282H1400"/><path d="M550 140L-420 320M550 140L-180 320M550 140L60 320M550 140L300 320M550 140V320M550 140L800 320M550 140L1040 320M550 140L1280 320M550 140L1520 320" opacity=".5"/></g>
+      <rect y="140" width="1100" height="66" fill="#17123f"/>
+      <g fill="url(#cone)"><path class="lamp" d="M170 0h26l60 206H110z"/><path class="lamp l2" d="M537 0h26l60 206H477z"/><path class="lamp l3" d="M904 0h26l60 206H844z"/></g>
+      <g fill="#fff" class="stars"><circle cx="90" cy="6" r="2"/><circle cx="262" cy="34" r="1.5"/><circle cx="415" cy="12" r="2"/><circle cx="640" cy="28" r="1.5"/><circle cx="760" cy="4" r="2"/><circle cx="985" cy="30" r="1.5"/><circle cx="1070" cy="8" r="2"/></g>
+      <g fill="#7c5cff"><rect class="spot s1" x="4" y="8" width="114" height="226" rx="12"/><rect class="spot s2" x="126" y="8" width="114" height="226" rx="12"/><rect class="spot s3" x="249" y="8" width="114" height="226" rx="12"/><rect class="spot s4" x="371" y="8" width="114" height="226" rx="12"/><rect class="spot s5" x="493" y="8" width="114" height="226" rx="12"/><rect class="spot s6" x="615" y="8" width="114" height="226" rx="12"/><rect class="spot s7" x="737" y="8" width="114" height="226" rx="12"/><rect class="spot s8" x="860" y="8" width="114" height="226" rx="12"/><rect class="spot s9" x="982" y="8" width="114" height="226" rx="12"/></g>
+      <rect y="206" width="1100" height="6" fill="#35306e"/>
+      <path class="belt" d="M372 200H975" stroke="#8f88d8" stroke-width="8" stroke-dasharray="4 14"/>
+      <g class="asn"><rect x="40" y="40" width="44" height="56" rx="5" fill="#fff"/><path d="M49 54h26M49 65h26M49 76h16" stroke="#58799a" stroke-width="4"/><path d="M92 50q14 18 0 36M102 42q22 26 0 52" fill="none" stroke="#ec2f7b" stroke-width="4"/></g>
+      <rect x="214" y="120" width="10" height="86" fill="#aaa6cf"/><g class="bar2"><rect x="150" y="122" width="72" height="9" rx="3" fill="#ec2f7b"/></g>
+      <rect x="262" y="70" width="90" height="136" fill="#26235a" stroke="#8f88d8" stroke-width="4"/><g class="shut"><path d="M266 74h82v128h-82z" fill="#58799a"/><path d="M266 100h82M266 126h82M266 152h82M266 178h82" stroke="#121035" stroke-width="3"/></g>
+      <g class="rack" stroke="#8f88d8" stroke-width="5"><path d="M1000 60v146M1080 60v146M1000 110h80M1000 158h80" fill="none"/></g><rect x="1008" y="134" width="26" height="22" fill="#d9b48a"/><rect x="1046" y="86" width="26" height="22" fill="#d9b48a"/><rect class="stored" x="1040" y="132" width="32" height="24" fill="#2fd3a0"/>
+      <g class="truck"><rect x="-62" y="142" width="82" height="50" rx="5" fill="#7c5cff"/><rect x="-52" y="154" width="22" height="24" fill="#d9b48a"/><rect x="-24" y="154" width="22" height="24" fill="#d9b48a"/><path d="M22 156h24l16 20v16H22z" fill="#f3f1ff"/><circle cx="-40" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/><circle cx="40" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/></g>
+      <g class="pal"><rect x="-26" y="158" width="52" height="32" rx="3" fill="#d9b48a" stroke="#8a6845" stroke-width="3"/><rect x="-30" y="190" width="60" height="8" fill="#a87b4f"/><g class="tag"><rect x="-16" y="165" width="32" height="18" fill="#fff"/><path d="M-12 168v12M-8 168v12M-3 168v12M2 168v12M7 168v12M12 168v12" stroke="#121035" stroke-width="2"/></g></g>
+      <rect x="528" y="60" width="44" height="28" rx="6" fill="#f3f1ff"/><path class="laser" d="M550 88L518 188H582Z" fill="#ec2f7b"/>
+      <g class="lens"><circle cx="672" cy="112" r="24" fill="none" stroke="#f3f1ff" stroke-width="7"/><path d="M690 130l20 20" stroke="#f3f1ff" stroke-width="9" stroke-linecap="round"/></g><path class="tick" d="M658 112l10 11 19-22" fill="none" stroke="#2fd3a0" stroke-width="8"/>
+      <rect x="766" y="72" width="56" height="40" rx="6" fill="#58799a"/><rect class="print" x="778" y="108" width="32" height="30" fill="#fff"/>
+      <g class="arrows" fill="none" stroke="#ec2f7b" stroke-width="7" stroke-linecap="round"><path d="M917 150v-34l-26-28M917 116l26-28M891 106V88h18M925 88h18v18"/></g>
+      <g class="fork"><rect x="-72" y="166" width="34" height="28" rx="4" fill="#ec2f7b"/><path d="M-66 166v-26h22v26M-34 134v60h22" fill="none" stroke="#f3f1ff" stroke-width="4"/><circle cx="-64" cy="197" r="8" fill="#fff"/><circle cx="-44" cy="197" r="8" fill="#fff"/></g>
+      <g fill="#aaa6cf" font-size="15" font-weight="700" text-anchor="middle"><text x="61" y="246">1</text><text x="183" y="246">2</text><text x="306" y="246">3</text><text x="428" y="246">4</text><text x="550" y="246">5</text><text x="672" y="246">6</text><text x="794" y="246">7</text><text x="917" y="246">8</text><text x="1039" y="246">9</text></g>
+    </g>
+      <g fill="none" stroke="#a48cff" stroke-width="3"><path d="M16 -22v-22h22M1084 -22v-22h-22M16 262v22h22M1084 262v22h-22"/></g>
+      <circle class="rec" cx="46" cy="-24" r="6" fill="#ff3d6e"/><text x="60" y="-19" font-size="14" font-weight="700" fill="#fff" letter-spacing="3">INBOUND LIVE</text>
+      <g class="hud" font-size="22" font-weight="700" fill="#fff" text-anchor="end" letter-spacing="2"><text x="1054" y="-16">01 ASN RECEIVED</text><text x="1054" y="-16">02 GATE ENTRY</text><text x="1054" y="-16">03 DOCK ALLOCATION</text><text x="1054" y="-16">04 UNLOAD</text><text x="1054" y="-16">05 RECEIVE AND GRN</text><text x="1054" y="-16">06 QUALITY CHECK</text><text x="1054" y="-16">07 LABELLING</text><text x="1054" y="-16">08 SORTING</text><text x="1054" y="-16">09 PUTAWAY</text></g>
+      <rect x="40" y="276" width="1020" height="4" rx="2" fill="#2c2957"/><rect class="run" x="40" y="276" width="1020" height="4" rx="2" fill="#ec2f7b"/>
+    </svg><ol>
+      <li><svg><use href="#i-asn"/></svg>ASN received</li><li><svg><use href="#i-gate"/></svg>Gate entry</li><li><svg><use href="#i-truck"/></svg>Dock allocation</li><li><svg><use href="#i-box"/></svg>Unload</li><li><svg><use href="#i-grn"/></svg>Receive and GRN</li><li><svg><use href="#i-qc"/></svg>Quality check</li><li><svg><use href="#i-label"/></svg>Labelling</li><li><svg><use href="#i-sort"/></svg>Sorting</li><li><svg><use href="#i-put"/></svg>Putaway</li><li class="cap" aria-hidden="true"><span><u>Step 1 of 9</u>Supplier's ASN arrives, so the warehouse knows what is coming.</span><span><u>Step 2 of 9</u>The truck is checked and entered at the gate.</span><span><u>Step 3 of 9</u>A free dock door is assigned to the truck.</span><span><u>Step 4 of 9</u>Pallets and cartons are unloaded at the dock.</span><span><u>Step 5 of 9</u>Goods are scanned against the ASN and the GRN is posted.</span><span><u>Step 6 of 9</u>Quality check passes good stock and holds damaged stock.</span><span><u>Step 7 of 9</u>Each unit gets a barcode label it can be tracked by.</span><span><u>Step 8 of 9</u>Goods are sorted by SKU, zone or priority.</span><span><u>Step 9 of 9</u>Stock moves to its bin and the location is confirmed by scan.</span></li>
+    </ol></div>
+    <div class="lane l-st"><b>Storage</b>
+    <svg class="scene" viewBox="0 -60 1100 360" role="img" aria-label="Animation of storage: stock is stored, counted and replenished">
+      <defs><linearGradient id="sk-st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0906"/><stop offset=".72" stop-color="#3a2508"/><stop offset="1" stop-color="#0b0a1f"/></linearGradient></defs><rect y="-60" width="1100" height="360" rx="20" fill="url(#sk-st)"/>
+      <g class="cam">
+      <g stroke="#f0a30a" stroke-width="1.5" opacity=".35" fill="none"><path class="hgrid" d="M-300 218H1400M-300 234H1400M-300 258H1400M-300 290H1400"/><path d="M550 140L-300 320M550 140L50 320M550 140L360 320M550 140L740 320M550 140L1050 320M550 140L1400 320"/></g>
+      <rect y="206" width="1100" height="5" fill="#f0a30a" opacity=".6"/>
+      <g fill="#f0a30a"><rect class="spot s1" x="20" y="4" width="326" height="232" rx="14"/><rect class="spot s2" x="387" y="4" width="326" height="232" rx="14"/><rect class="spot s3" x="754" y="4" width="326" height="232" rx="14"/></g>
+      <g fill="none" stroke="#ffd27a" stroke-width="5"><path d="M100 40v166M266 40v166M100 95h166M100 150h166M467 40v166M633 40v166M467 95h166M467 150h166M834 40v166M1000 40v166M834 95h166M834 150h166"/></g>
+      <g fill="#d9b48a" stroke="#8a6845" stroke-width="2"><rect class="t-in a" x="114" y="60" width="44" height="33"/><rect class="t-in b" x="204" y="115" width="44" height="33"/><rect class="t-in c" x="130" y="171" width="44" height="33"/><rect class="t-in d" x="202" y="60" width="44" height="33"/><rect x="480" y="60" width="44" height="33"/><rect x="570" y="60" width="44" height="33"/><rect x="500" y="115" width="44" height="33"/><rect x="560" y="171" width="44" height="33"/><rect x="848" y="60" width="44" height="33"/><rect x="938" y="60" width="44" height="33"/></g>
+      <rect class="t-scan" x="462" y="50" width="176" height="5" fill="#ff3d6e"/>
+      <g class="t-count" fill="#2fd3a0" font-size="20" font-weight="700"><text x="650" y="82">✓ 2</text><text x="650" y="137">✓ 1</text><text x="650" y="193">✓ 1</text></g>
+      <g class="t-move"><rect x="894" y="60" width="44" height="33" fill="#2fd3a0"/><path d="M888 98h56" stroke="#fff" stroke-width="5"/></g>
+      <path class="t-arrow" d="M1030 70v106m-16-18l16 18 16-18" fill="none" stroke="#2fd3a0" stroke-width="7"/>
+      </g>
+      <g fill="none" stroke="#f0a30a" stroke-width="3"><path d="M16 -22v-22h22M1084 -22v-22h-22M16 262v22h22M1084 262v22h-22"/></g>
+      <circle class="rec" cx="46" cy="-24" r="6" fill="#f0a30a"/><text x="60" y="-19" font-size="14" font-weight="700" fill="#fff" letter-spacing="3">STORAGE LIVE</text>
+      <g class="hud" font-size="22" font-weight="700" fill="#fff" text-anchor="end" letter-spacing="2"><text x="1054" y="-16">01 STORAGE</text><text x="1054" y="-16">02 INVENTORY CONTROL</text><text x="1054" y="-16">03 REPLENISHMENT</text></g>
+      <rect x="40" y="276" width="1020" height="4" rx="2" fill="#2c2957"/><rect class="run" x="40" y="276" width="1020" height="4" rx="2" fill="#f0a30a"/>
+    </svg><ol>
+      <li><svg><use href="#i-layers"/></svg>Storage</li><li><svg><use href="#i-list"/></svg>Inventory control</li><li><svg><use href="#i-refill"/></svg>Replenish&shy;ment</li><li class="cap" aria-hidden="true"><span><u>Step 1 of 3</u>Stock sits in its bin and is visible in the system.</span><span><u>Step 2 of 3</u>Cycle counts check shelf stock against system stock.</span><span><u>Step 3 of 3</u>Reserve stock comes down to refill the pick face.</span></li>
+    </ol></div>
+    <div class="lane l-out"><b>Outbound</b>
+    <svg class="scene" viewBox="0 -60 1100 360" role="img" aria-label="Animation of outbound: order is released, picked, packed, staged, loaded and dispatched">
+      <defs><linearGradient id="sk-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04100b"/><stop offset=".72" stop-color="#0f3a28"/><stop offset="1" stop-color="#0b0a1f"/></linearGradient></defs><rect y="-60" width="1100" height="360" rx="20" fill="url(#sk-out)"/>
+      <g class="cam">
+      <g stroke="#2fd3a0" stroke-width="1.5" opacity=".35" fill="none"><path class="hgrid" d="M-300 218H1400M-300 234H1400M-300 258H1400M-300 290H1400"/><path d="M550 140L-300 320M550 140L50 320M550 140L360 320M550 140L740 320M550 140L1050 320M550 140L1400 320"/></g>
+      <rect y="206" width="1100" height="5" fill="#2fd3a0" opacity=".6"/>
+      <g fill="#2fd3a0"><rect class="spot s1" x="6" y="4" width="172" height="232" rx="14"/><rect class="spot s2" x="189" y="4" width="172" height="232" rx="14"/><rect class="spot s3" x="372" y="4" width="172" height="232" rx="14"/><rect class="spot s4" x="556" y="4" width="172" height="232" rx="14"/><rect class="spot s5" x="739" y="4" width="172" height="232" rx="14"/><rect class="spot s6" x="922" y="4" width="172" height="232" rx="14"/></g>
+      <path class="belt" d="M240 200H870" stroke="#7fe3c0" stroke-width="8" stroke-dasharray="4 14"/>
+      <rect x="56" y="70" width="72" height="96" rx="8" fill="#fff"/><path d="M68 90h48M68 106h48M68 122h30" stroke="#45805a" stroke-width="6"/>
+      <g class="o-orders" fill="#fff"><rect x="132" y="90" width="24" height="30" rx="3"/><rect x="146" y="128" width="24" height="30" rx="3"/></g>
+      <g fill="none" stroke="#7fe3c0" stroke-width="4"><path d="M222 60v146M330 60v146M222 108h108"/></g>
+      <rect x="618" y="186" width="60" height="8" fill="#a87b4f"/><g class="o-stack" fill="#d9b48a" stroke="#8a6845" stroke-width="2"><rect x="610" y="134" width="30" height="26"/><rect x="646" y="134" width="30" height="26"/><rect x="628" y="106" width="30" height="26"/></g>
+      <g class="o-box"><rect x="-24" y="160" width="48" height="36" rx="3" fill="#d9b48a" stroke="#8a6845" stroke-width="3"/><g class="o-tape"><rect x="-5" y="160" width="10" height="36" fill="#ff3d6e"/><rect x="6" y="176" width="14" height="11" fill="#fff"/></g></g>
+      <g class="o-truck"><rect x="946" y="130" width="96" height="62" rx="5" fill="#2fd3a0"/><path d="M1044 152h24l18 22v18h-42z" fill="#f3f1ff"/><circle cx="970" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/><circle cx="1060" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/></g>
+      </g>
+      <g fill="none" stroke="#2fd3a0" stroke-width="3"><path d="M16 -22v-22h22M1084 -22v-22h-22M16 262v22h22M1084 262v22h-22"/></g>
+      <circle class="rec" cx="46" cy="-24" r="6" fill="#2fd3a0"/><text x="60" y="-19" font-size="14" font-weight="700" fill="#fff" letter-spacing="3">OUTBOUND LIVE</text>
+      <g class="hud" font-size="22" font-weight="700" fill="#fff" text-anchor="end" letter-spacing="2"><text x="1054" y="-16">01 ORDER RELEASE</text><text x="1054" y="-16">02 PICK</text><text x="1054" y="-16">03 PACK AND VAS</text><text x="1054" y="-16">04 STAGE</text><text x="1054" y="-16">05 LOAD</text><text x="1054" y="-16">06 DISPATCH</text></g>
+      <rect x="40" y="276" width="1020" height="4" rx="2" fill="#2c2957"/><rect class="run" x="40" y="276" width="1020" height="4" rx="2" fill="#2fd3a0"/>
+    </svg><ol>
+      <li><svg><use href="#i-order"/></svg>Order release</li><li><svg><use href="#i-hand"/></svg>Pick</li><li><svg><use href="#i-box"/></svg>Pack and VAS</li><li><svg><use href="#i-stage"/></svg>Stage</li><li><svg><use href="#i-truck"/></svg>Load</li><li><svg><use href="#i-go"/></svg>Dispatch</li><li class="cap" aria-hidden="true"><span><u>Step 1 of 6</u>Orders are released to the floor.</span><span><u>Step 2 of 6</u>The picker takes the item and confirms it by scan.</span><span><u>Step 3 of 6</u>The order is packed, taped and labelled.</span><span><u>Step 4 of 6</u>Cartons wait in the staging lane for their truck.</span><span><u>Step 5 of 6</u>Cartons are scanned and loaded.</span><span><u>Step 6 of 6</u>The shipment is confirmed and the truck leaves.</span></li>
+    </ol></div>
+    <div class="lane l-rev"><b>Reverse</b>
+    <svg class="scene" viewBox="0 -60 1100 360" role="img" aria-label="Animation of reverse logistics: a return is received, graded and sent back to stock or scrap">
+      <defs><linearGradient id="sk-rev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120603"/><stop offset=".72" stop-color="#451a0e"/><stop offset="1" stop-color="#0b0a1f"/></linearGradient></defs><rect y="-60" width="1100" height="360" rx="20" fill="url(#sk-rev)"/>
+      <g class="cam">
+      <g stroke="#ff7a52" stroke-width="1.5" opacity=".35" fill="none"><path class="hgrid" d="M-300 218H1400M-300 234H1400M-300 258H1400M-300 290H1400"/><path d="M550 140L-300 320M550 140L50 320M550 140L360 320M550 140L740 320M550 140L1050 320M550 140L1400 320"/></g>
+      <rect y="206" width="1100" height="5" fill="#ff7a52" opacity=".6"/>
+      <g fill="#ff7a52"><rect class="spot s1" x="20" y="4" width="326" height="232" rx="14"/><rect class="spot s2" x="387" y="4" width="326" height="232" rx="14"/><rect class="spot s3" x="754" y="4" width="326" height="232" rx="14"/></g>
+      <path class="belt" d="M250 200H900" stroke="#ffb199" stroke-width="8" stroke-dasharray="4 14"/>
+      <g class="r-truck"><rect x="-70" y="134" width="96" height="58" rx="5" fill="#d2603f"/><path d="M28 154h24l18 20v18H28z" fill="#f3f1ff"/><circle cx="-46" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/><circle cx="44" cy="195" r="11" fill="#0b0a1f" stroke="#fff" stroke-width="3"/><path d="M10 112H-40m16-16l-16 16 16 16" fill="none" stroke="#ffb199" stroke-width="7"/></g>
+      <g class="r-lens"><circle cx="550" cy="100" r="30" fill="none" stroke="#fff" stroke-width="7"/><path d="M573 123l24 24" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+      <g class="r-grade" font-size="30" font-weight="700" fill="#2fd3a0"><text x="625" y="92">A</text><text x="652" y="92" fill="#ffc14d">B</text><text x="679" y="92" fill="#ff5a6e">C</text></g>
+      <g fill="none" stroke="#2fd3a0" stroke-width="5"><path d="M960 40v76M1060 40v76M960 78h100M960 116h100"/></g>
+      <path d="M976 150h68l-8 56h-52zM968 150h84" fill="none" stroke="#ff5a6e" stroke-width="5"/>
+      <path class="r-up" d="M900 150C905 100 920 75 950 66m-24-4l24 4-12 22" fill="none" stroke="#2fd3a0" stroke-width="7"/>
+      <g class="r-box"><rect x="-24" y="160" width="48" height="36" rx="3" fill="#d9b48a" stroke="#8a6845" stroke-width="3"/><path d="M-8 170l16 16m0-16l-16 16" stroke="#d2603f" stroke-width="4"/></g>
+      </g>
+      <g fill="none" stroke="#ff7a52" stroke-width="3"><path d="M16 -22v-22h22M1084 -22v-22h-22M16 262v22h22M1084 262v22h-22"/></g>
+      <circle class="rec" cx="46" cy="-24" r="6" fill="#ff7a52"/><text x="60" y="-19" font-size="14" font-weight="700" fill="#fff" letter-spacing="3">REVERSE LIVE</text>
+      <g class="hud" font-size="22" font-weight="700" fill="#fff" text-anchor="end" letter-spacing="2"><text x="1054" y="-16">01 RETURN RECEIPT</text><text x="1054" y="-16">02 GRADE</text><text x="1054" y="-16">03 DISPOSITION</text></g>
+      <rect x="40" y="276" width="1020" height="4" rx="2" fill="#2c2957"/><rect class="run" x="40" y="276" width="1020" height="4" rx="2" fill="#ff7a52"/>
+    </svg><ol>
+      <li><svg><use href="#i-back"/></svg>Return receipt</li><li><svg><use href="#i-grade"/></svg>Grade</li><li><svg><use href="#i-route"/></svg>Disposition</li><li class="cap" aria-hidden="true"><span><u>Step 1 of 3</u>Returned goods arrive and are received against the return.</span><span><u>Step 2 of 3</u>Each item is checked and given a grade.</span><span><u>Step 3 of 3</u>Good stock goes back to the shelf, the rest to repair or scrap.</span></li>
+    </ol></div>
+  </div>
+</div>
+  
+</div></section>
+
+<section class="alt rv" id="golive"><div class="wrap">
+  <div class="head"><div><h2>How I deliver a WMS go-live</h2><p class="sub">Six phases, one owner from first workshop to stable operations.</p></div></div>
+  <div class="steps" role="tablist" id="steps"></div>
+  <div class="stepbody card" id="stepbody" role="tabpanel"></div>
+</div></section>
+
+<section class="rv"><div class="wrap edu">
+  <div class="card"><h3>Education</h3><p><b>Bachelor of Computer Applications</b> in Information Technology<br>S L K College, Sitamarhi, India</p></div>
+  <div class="card"><h3>Award</h3><p><b>Excellence in WMS Project Delivery Award</b><br>Inciflo, 2026</p></div>
+</div></section>
+
+<section class="alt" id="shift"><div class="wrap"><details>
+  <summary><b>Optional: run a warehouse shift</b><span>A 60 second game: receive, check, put away, pick and dispatch.</span></summary>
+  <div class="game">
+    <div class="gbar"><span id="gStep">Task 1 of 6</span><span id="gScore">Accuracy 100% · 0s</span><span><button class="btn" id="gAuto" type="button">Auto play</button> <button class="btn" id="gSound" type="button" aria-pressed="false">Sound off</button></span></div>
+    <div class="gtrack" id="gTrack"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="gbody">
+      <div class="stage" id="stage"></div>
+      <ul class="loot" id="loot" aria-label="Unlocked profile"></ul>
+    </div>
+  </div>
+</details></div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>Planning a WMS go-live?</h2>
+  <div class="contact">
+    <a class="btn" href="mailto:ankitsingh.wmspm@gmail.com">ankitsingh.wmspm@gmail.com</a>
+    <a class="btn" href="tel:+917858068616">+91 7858068616</a>
+    <a class="btn" href="https://www.linkedin.com/in/wmsimplementation-ankitsingh/">LinkedIn</a>
+    
+  </div>
+  
+</div></footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const all = (q) => [...document.querySelectorAll(q)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new Set();
+  const watch = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .15 });
+
+  /* reveal, scroll bar, nav highlight, cursor glow */
+  document.documentElement.classList.add('js');
+  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .08 });
+  all('.rv').forEach((el) => rv.observe(el));
+  const links = all('nav a');
+  const onScroll = () => {
+    const d = document.documentElement;
+    $('prog').style.width = (d.scrollTop / Math.max(d.scrollHeight - d.clientHeight, 1) * 100) + '%';
+    let cur = null;
+    links.forEach((a) => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 160) cur = a; });
+    links.forEach((a) => a.classList.toggle('on', a === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  /* warehouse tour: moves to the next flow after each loop */
+  const flows = [['f-in', 18000], ['f-st', 9000], ['f-out', 18000], ['f-rev', 9000]];
+  const board = document.querySelector('.board');
+  let fi = 0, ft = 0, touring = !still;
+  const setTour = (on) => { touring = on; ft = 0; $('tour').textContent = on ? 'Pause tour' : 'Play tour'; };
+  flows.forEach(([id], i) => $(id).addEventListener('change', () => { fi = i; }));
+  all('.pickl label').forEach((l) => l.addEventListener('click', () => setTour(false)));
+  $('tour').addEventListener('click', () => setTour(!touring));
+  setTour(touring);
+  watch.observe(board);
+
+  /* go-live phases */
+  const phases = [
+    ['Requirements', 'Signed-off scope', ['Workshops with operations and IT', 'Current process walk-through on the floor', 'Functional requirements written down']],
+    ['Design', 'Solution design', ['Inbound, storage, picking and dispatch mapped into the WMS', 'Business logic and validation rules', 'Pick rules such as FIFO / FEFO']],
+    ['Configuration', 'A system ready to test', ['Sites, zones, bins, users and access control', 'ERP integration over REST API', 'Multi-client setup for 3PL / 4PL']],
+    ['UAT', 'UAT sign-off', ['Test scenarios from real warehouse cases', 'Regression testing before every release', 'Client sign-off']],
+    ['Go-live', 'Live transactions', ['Go-live support on site', 'Operator and supervisor training', 'Issue resolution on the floor']],
+    ['Stabilization', 'A handed-over site', ['Post go-live fixes and change requests', 'SOPs and operational handover', 'Reports for inventory, expiry and SLA']],
+  ];
+  let ph = 0, pt = 0, pAuto = !still;
+  $('steps').innerHTML = phases.map((p, i) => `<button type="button" role="tab" data-i="${i}"><b>${i + 1}</b>${p[0]}<i></i></button>`).join('');
+  const drawPhase = () => {
+    const [n, out, list] = phases[ph];
+    $('stepbody').innerHTML = `<div><h3>${n}</h3><p class="sub">Outcome: ${out}</p></div><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    all('#steps button').forEach((b, i) => { b.setAttribute('aria-selected', i === ph); b.querySelector('i').style.width = i < ph ? '100%' : '0'; });
+  };
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ph = +b.dataset.i; pAuto = false; drawPhase(); all('#steps button i')[ph].style.width = '100%'; });
+  drawPhase();
+  watch.observe($('steps'));
+
+  /* skills */
+  const skills = [
+    ['WMS Platforms', ['Manhattan Active', 'Blue Yonder', 'Oracle WMS', 'Infor WMS', 'Increff WMS']],
+    ['Implementation', ['Requirement Gathering', 'Solution Design', 'Configuration', 'ERP Integration', 'Go-Live Support']],
+    ['Operations', ['Inbound', 'Putaway', 'Inventory Management', 'Cycle Count', 'Outbound', 'Returns', 'FIFO / FEFO']],
+    ['Project Management', ['Stakeholder', 'Risk', 'Change Management', 'SOP Documentation', 'Training', 'Mentoring']],
+    ['Testing', ['UAT', 'Manual Testing', 'Regression Testing', 'Test Scenarios']],
+    ['Tools', ['SQL', 'Advanced Excel', 'Power BI', 'Jira', 'Confluence', 'REST API', 'Zebra RF Scanners']],
+    ['AI', ['AI-Assisted Development', 'Prompt Engineering']],
+  ];
+  $('sk').innerHTML = skills.map(([k, v]) => `<div class="card"><h3>${k}</h3><div class="tags">${v.map((x) => `<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+  /* the shift game */
+  {
+    const tasks = [
+      { title: 'Receive: the truck is here. Scan all 3 cartons against the ASN.', all: true, opts: [['📦', 'Carton 1', 'Tap to scan', 1], ['📦', 'Carton 2', 'Tap to scan', 1], ['📦', 'Carton 3', 'Tap to scan', 1]], loot: '180+ WMS projects led, 5+ years of experience', hint: '' },
+      { title: 'Quality check: one carton is damaged. Hold it.', opts: [['📦', 'LPN 101', 'Seal intact', 0], ['📦', 'LPN 102', 'Seal intact', 0], ['🥀', 'LPN 103', 'Crushed corner', 1], ['📦', 'LPN 104', 'Seal intact', 0]], loot: 'Functional QA owner: ships only after UAT and regression pass', hint: 'Blocked: good stock must not go on hold.' },
+      { title: 'Putaway: the system suggests bin B-03. Confirm the right bin.', opts: [['🗄️', 'A-03', 'Aisle A', 0], ['🗄️', 'B-08', 'Aisle B', 0], ['🗄️', 'B-03', 'Aisle B', 1], ['🗄️', 'C-03', 'Aisle C', 0]], loot: 'Requirements, solution design and configuration', hint: 'Blocked: location does not match the task.' },
+      { title: 'Pick by FEFO: which batch leaves first?', opts: [['💊', 'Batch A', 'Expires 30 Sep', 0], ['💊', 'Batch B', 'Expires 31 Mar', 1], ['💊', 'Batch C', 'Expires 31 Jul', 0]], loot: 'FMCG, pharma, cold storage, auto parts and retail', hint: 'Blocked: FEFO ships the earliest expiry first.' },
+      { title: 'Pick up the scanner: which platform can Ankit take live for you?', opts: [['🟢', 'Manhattan', 'and Blue Yonder', 1], ['🔵', 'Oracle', 'and Infor WMS', 1], ['🟣', 'Increff', 'WMS', 1]], loot: 'Manhattan Active, Blue Yonder, Oracle, Infor and Increff WMS', hint: '' },
+      { title: 'Everything is packed. Send the truck.', opts: [['🚚', 'Dispatch', 'Confirm shipment', 1]], loot: 'Go-live support, training and post go-live stabilization', hint: '' },
+    ];
+    let k = 0, miss = 0, hits = 0, got = 0, t0 = 0, secs = 0, sound = false, auto = false, busy = false, ac = null, autoT = 0, run = 0;
+    const beep = (f, d) => {
+      if (!sound) return;
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = f; g.gain.value = .07; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+    };
+    const status = () => {
+      $('gStep').textContent = k < 6 ? `Task ${k + 1} of 6` : 'Shift complete';
+      $('gScore').textContent = `Accuracy ${hits + miss ? Math.round(hits / (hits + miss) * 100) : 100}% · ${secs}s`;
+      [...$('gTrack').children].forEach((el, i) => el.className = i < k ? 'done' : i === k ? 'now' : '');
+    };
+    const loot = () => { $('loot').innerHTML = tasks.map((t, i) => i < k ? `<li class="got">✔ ${t.loot}</li>` : `<li>🔒 Locked: task ${i + 1}</li>`).join(''); };
+    const stopAuto = () => { auto = false; clearTimeout(autoT); $('gAuto').textContent = 'Auto play'; };
+    const step = () => {
+      if (!auto || k >= 6) return;
+      const t = tasks[k], i = t.opts.findIndex((o, n) => o[3] && !$('stage').querySelector(`[data-n="${n}"].ok`));
+      if (i >= 0) choose(i);
+      autoT = setTimeout(step, 850);
+    };
+    const finish = () => {
+      stopAuto();
+      const bits = ['#7c5cff', '#ec2f7b', '#2fd3a0', '#ffc14d'];
+      $('stage').innerHTML = `<h3>Shipment confirmed. Your next hire is on the way.</h3>
+        <div class="ship"><div><small>Contents</small><b>1 × Ankit Singh, WMS Project Manager</b></div><div><small>Ship to</small><b>Your team</b></div><div><small>Priority</small><b>High · 180+ projects · 5+ years</b></div><div class="bars"></div></div>
+        <div class="opts"><a class="btn main" href="mailto:ankitsingh.wmspm@gmail.com?subject=Interview%20invitation%20-%20WMS%20Project%20Manager">Invite to interview</a><a class="btn" href="https://www.linkedin.com/in/wmsimplementation-ankitsingh/">LinkedIn</a><button class="btn" type="button" id="gAgain">Play again</button></div>`;
+      if (!still) for (let i = 0; i < 70; i++) { const b = document.createElement('i'); b.className = 'bit'; b.style.left = Math.random() * 100 + '%'; b.style.background = bits[i % 4]; b.style.animationDelay = Math.random() * 1.2 + 's'; $('stage').appendChild(b); }
+      $('gAgain').addEventListener('click', reset);
+      [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, .15), i * 130));
+    };
+    const draw = () => {
+      status(); loot();
+      if (k >= 6) { finish(); return; }
+      const t = tasks[k];
+      got = 0;
+      $('stage').innerHTML = `<h3>${t.title}</h3><div class="opts">${t.opts.map((o, n) => `<button type="button" class="obj" data-n="${n}"><span>${o[0]}</span>${o[1]}<small>${o[2]}</small></button>`).join('')}</div><p class="msg" id="gMsg" role="status"></p>`;
+    };
+    function choose(n) {
+      if (busy || k >= 6) return;
+      const t = tasks[k], el = $('stage').querySelector(`[data-n="${n}"]`);
+      if (!el || el.classList.contains('ok')) return;
+      if (!t0) t0 = Date.now();
+      if (!t.opts[n][3]) { miss++; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); $('gMsg').textContent = t.hint; beep(170, .25); status(); return; }
+      hits++; got++; el.classList.add('ok'); beep(880, .09);
+      $('gMsg').textContent = t.all && got < t.opts.length ? `Scanned ${got} of ${t.opts.length}` : 'Done ✔';
+      status();
+      if (t.all && got < t.opts.length) return;
+      busy = true;
+      const last = k === 5, mine = run;
+      if (last && !still) $('stage').insertAdjacentHTML('beforeend', '<div class="drive">🚚</div>');
+      setTimeout(() => { if (mine !== run) return; k++; busy = false; draw(); }, last ? 1500 : 650);
+    }
+    function reset() { run++; stopAuto(); k = 0; miss = 0; hits = 0; t0 = 0; secs = 0; busy = false; draw(); }
+    $('stage').addEventListener('click', (e) => { const b = e.target.closest('.obj'); if (b) { stopAuto(); choose(+b.dataset.n); } });
+    $('gAuto').addEventListener('click', () => { if (auto) { stopAuto(); return; } if (k >= 6) reset(); auto = true; $('gAuto').textContent = 'Stop'; step(); });
+    $('gSound').addEventListener('click', () => { sound = !sound; $('gSound').textContent = sound ? 'Sound on' : 'Sound off'; $('gSound').setAttribute('aria-pressed', sound); beep(660, .08); });
+    setInterval(() => { if (t0 && k < 6) { secs = Math.round((Date.now() - t0) / 1000); status(); } }, 1000);
+    draw();
+  }
+
+  /* one clock for everything automatic */
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(now - last, 80);
+    last = now;
+    if (touring && seen.has(board) && !board.matches(':hover')) {
+      ft += dt;
+      if (ft >= flows[fi][1]) { ft = 0; fi = (fi + 1) % flows.length; $(flows[fi][0]).checked = true; }
+    }
+    if (pAuto && seen.has($('steps'))) {
+      pt += dt;
+      if (pt >= 4500) { pt = 0; ph = (ph + 1) % 6; drawPhase(); }
+      all('#steps button i')[ph].style.width = (pt / 4500 * 100) + '%';
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
