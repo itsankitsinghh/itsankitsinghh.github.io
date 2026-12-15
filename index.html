@@ -661,7 +661,7 @@ nav a,nav b{white-space:nowrap;flex:none}
 
   /* skills */
   const skills = [
-    ['WMS Platforms', ['Manhattan Active', 'Blue Yonder', 'Oracle WMS', 'Infor WMS', 'Increff WMS']],
+    ['WMS Platform', ['Manhattan Active']],
     ['Implementation', ['Requirement Gathering', 'Solution Design', 'Configuration', 'ERP Integration', 'Go-Live Support']],
     ['Operations', ['Inbound', 'Putaway', 'Inventory Management', 'Cycle Count', 'Outbound', 'Returns', 'FIFO / FEFO']],
     ['Project Management', ['Stakeholder', 'Risk', 'Change Management', 'SOP Documentation', 'Training', 'Mentoring']],
@@ -677,7 +677,7 @@ nav a,nav b{white-space:nowrap;flex:none}
       { title: 'Quality check: one carton is damaged. Hold it.', opts: [['📦', 'LPN 101', 'Seal intact', 0], ['📦', 'LPN 102', 'Seal intact', 0], ['🥀', 'LPN 103', 'Crushed corner', 1], ['📦', 'LPN 104', 'Seal intact', 0]], loot: 'Functional QA owner: ships only after UAT and regression pass', hint: 'Blocked: good stock must not go on hold.' },
       { title: 'Putaway: the system suggests bin B-03. Confirm the right bin.', opts: [['🗄️', 'A-03', 'Aisle A', 0], ['🗄️', 'B-08', 'Aisle B', 0], ['🗄️', 'B-03', 'Aisle B', 1], ['🗄️', 'C-03', 'Aisle C', 0]], loot: 'Requirements, solution design and configuration', hint: 'Blocked: location does not match the task.' },
       { title: 'Pick by FEFO: which batch leaves first?', opts: [['💊', 'Batch A', 'Expires 30 Sep', 0], ['💊', 'Batch B', 'Expires 31 Mar', 1], ['💊', 'Batch C', 'Expires 31 Jul', 0]], loot: 'FMCG, pharma, cold storage, auto parts and retail', hint: 'Blocked: FEFO ships the earliest expiry first.' },
-      { title: 'Pick up the scanner: which platform can Ankit take live for you?', opts: [['🟢', 'Manhattan', 'and Blue Yonder', 1], ['🔵', 'Oracle', 'and Infor WMS', 1], ['🟣', 'Increff', 'WMS', 1]], loot: 'Manhattan Active, Blue Yonder, Oracle, Infor and Increff WMS', hint: '' },
+      { title: 'Pick up the scanner: which platform does Ankit work on?', opts: [['🟢', 'Manhattan', 'Active WMS', 1]], loot: 'Manhattan Active WMS', hint: '' },
       { title: 'Everything is packed. Send the truck.', opts: [['🚚', 'Dispatch', 'Confirm shipment', 1]], loot: 'Go-live support, training and post go-live stabilization', hint: '' },
     ];
     let k = 0, miss = 0, hits = 0, got = 0, t0 = 0, secs = 0, sound = false, auto = false, busy = false, ac = null, autoT = 0, run = 0;
